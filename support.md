@@ -12,11 +12,11 @@
 
 ### macOS をお使いの方
 * **推奨OS**: macOS 13 (Ventura) 以降
-* **手順**: [[macOSの聴講環境構築|support-mac]]
+* **手順**: [[macOSの聴講環境構築|support_mac]]
 
 ### Windows をお使いの方
 * **推奨OS**: Windows 11 (22H2) 以降 (※ Windows 10 は本コースのサポート対象外です。)
-* **手順**: [[Windowsの聴講環境構築|support-win]]
+* **手順**: [[Windowsの聴講環境構築|support_win]]
 
 ---
 
