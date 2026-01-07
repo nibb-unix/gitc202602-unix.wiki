@@ -81,7 +81,6 @@ brew install seqkit
 brew install cutadapt
 brew install sratoolkit
 brew install samtools
-brew install emacs
 ```
 
 ---
