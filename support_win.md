@@ -10,11 +10,7 @@ Windows11上でLinux環境を実行するための「Ubuntu」をインストー
 
 * **[ターミナルの設定 (PDF)](https://github.com/nibb-unix/gitc202602-unix/blob/main/documents/WSL_win11.pdf)**
   * このPDF資料で、お使いのwindows11にWSLという機能を追加し、windowsを操作しながら解析を行うためのLinux環境である「Ubuntu」というOSを導入し、動作するようにします。
-  * また、Ubuntuをより扱いやすくするため、ターミナルというソフトウェアの設定も行います。設定を行うことで、Ubuntu上でWindowsのデスクトップに置いたファイルの操作を行いやすくなります。
-    * Windowsのデスクトップファイルは、通常 `/mnt/c/Users/[ユーザー名]/Desktop`に存在します。
-      * OneDriveをお使いの場合は /mnt/c/Users/[ユーザー名]/OneDrive/Desktop になることがあります。
-    * 一方でUbuntuの初期の操作場所は `/home/[ユーザー名]`となります。
-    * 上記操作を完了させ、Ubuntuでの操作場所をDesktopにすることを強くお勧めします。
+  * また、Ubuntuをより扱いやすくするため、ターミナルというソフトウェアの設定も行います。設定を行うことで、講習会に参加されているMacユーザーの方と同じような構成にすることが可能です。
 
 ---
 
