@@ -10,7 +10,7 @@
 macOSに標準搭載されている「ターミナル (Terminal.app)」の設定を行います。
 以下のPDF資料を参照し、プロンプトの表示設定などを完了させてください。
 
-* **[ターミナルの設定 (PDF)](https://github.com/nibb-unix/gitc202508-unix/blob/main/documents/terminal.pdf)**
+* **[ターミナルの設定 (PDF)](https://github.com/nibb-unix/gitc202602-unix/blob/main/documents/terminal.pdf)**
 
 > **注意**  
 > 上記PDF内で触れられているシェル（zsh/bash）の確認については、macOS 10.15 (Catalina) 以降はデフォルトで `zsh` が採用されています。本講義では標準の `zsh` を前提に進めますので、特に変更する必要はありません。
