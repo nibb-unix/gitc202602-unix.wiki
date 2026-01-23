@@ -43,7 +43,7 @@
 * [おわりに]()
 
 ### 講義資料補足
-* [macOSにおけるhomebrewの使い方]()
+* [macOSにおけるhomebrewの使い方](https://github.com/nibb-unix/gitc202602-unix/blob/main/documents/brew.pdf)
 * [ジョブ管理システムを介したジョブの実行]()
 
 > **講義資料、サンプルデータおよびZoomでの配信についての注意事項**
