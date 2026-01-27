@@ -29,7 +29,7 @@ seqkit stats test.fa
 file, format, type, num_seqs, sum_len, min_len, avg_len, max_len
 の統計指標を表示
 
-###1-2.	基本統計 (全項目)
+### 1-2.	基本統計 (全項目)
 ```
 seqkit stats -a test.fa
 ```
@@ -38,28 +38,30 @@ seqkit stats -a test.fa
 1-1に加えQ1, Q2, Q3, sum_gap, N50, N50_num, Q20(%), Q30(%), AvgQual, GC(%), sum_n
 など詳細を表示
 
-###1-3.	TAB区切りで出力
+### 1-3.	TAB区切りで出力
 ```
 seqkit stats -aT test.fa
 ```
 -T:　タブ区切りテキストにする
 
-###1-4.	パイプでunixコマンドcutに繋ぎ、必要情報だけを出力
+### 1-4.	パイプでunixコマンドcutに繋ぎ、必要情報だけを出力
 ```
 seqkit stats -aT test.fa|cut -f 1,2,3,4,5,6,7,8,9,10,11,12,13,14
 ```		
 
-###1-5.	並列処理による高速化
+### 1-5.	並列処理による高速化
 ```
 seqkit stats -j 4 test.fa
 ```
 -j : 使用スレッド数（デフォルト4）, 巨大ファイル時に利用、あまり効果ないようだ
 
-###1-6.	圧縮ファイルの自動認識
+### 1-6.	圧縮ファイルの自動認識
 ```
 seqkit stats test.fa.gz
 ```
 .gz を解凍せずにそのまま利用できる。
+
+
 
 
 
