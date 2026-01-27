@@ -24,7 +24,9 @@
 * [[answer ex1|answer-ex1]] -- ex1 解答
 * [[answer ex2|answer-ex2]] -- ex2 解答
 * [[answer ex3|answer-ex3]] -- ex3 解答
-* [[answer ex4, ex5|answer-ex4,-ex5]] -- ex4 & ex5 解答
-* [[answer ex6, ex7|answer-ex6,-ex7]] -- ex6 & ex7 解答
+* [[answer ex4|answer-ex4]] -- ex4 解答
+* [[answer ex5|answer-ex5]] -- ex5 解答
+* [[answer ex6|answer-ex6]] -- ex6 解答
+* [[answer ex7|answer-ex7]] -- ex7 解答
 * [[answer ex_P1|answer ex_P1]] -- 実践演習1 解答
 * [[answer ex_P2|answer ex_P2]] -- 実践演習2 解答
