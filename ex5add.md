@@ -1,6 +1,6 @@
 ### 復習問題５add バイオインフォマティクス基本ツール(Seqkit編）
 
-問題と解答を対にしています。
+課題と解答を続けて掲載しています。
 seqkitでこのようなことが出来る！という理解を深めて下さい。
 
 **計算機を利用する受講生と自分のPCを利用する聴講生では演習環境に差が生じるため、各問題において作業ディレクトリを適宜読み替えること。**<br>
@@ -20,8 +20,19 @@ regions.bed
 dup_details.txt
 hifi1000.fastq
 ```
-また一部演習はtempolaryのファイルを作成して進める。
-
+また一部演習はtempolaryにファイルを作成して進める。
+例えば、
+```
+>seq1
+ATGCGTCGGTGA
+>seq2
+ATGTTTCACTGA
+```
+という配列のfastaファイルをtest_EX.fastaという名前で作成したいなら、
+```
+echo -e ">seq1\nATGCGTCGGTGA\n>seq2\nATGTTTCACTGA\n" > test_EX.fasta
+```
+とすることで出来る。
 
 ## 1. stats コマンド：統計・概観
 データの全体像（本数、長さ、クオリティなど）を把握する。
