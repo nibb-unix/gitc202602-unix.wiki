@@ -282,8 +282,9 @@ seqkit replace -p "\s.+" -r "" test.fa
 ### 6-2.	正規表現によるID書き換え
 ```
 seqkit replace -p "^(seq\d+).*" -r '$1' test.fa
-キャプチャグループ $1 を使ってIDを書き換える。
 ```
+キャプチャグループ $1 を使ってIDを書き換える。
+
 ### 6-3.	連番IDの付与
 ```
 seqkit replace -p ".+" -r "read_{nr}" test.fa
@@ -327,7 +328,7 @@ seqkit locate -p "ATGC" test2.fa
 出力: seqID, patternName, strand, start, end, matched
 ### 8-2.	縮重塩基を含む検索
 ```
-seqkit locate -p -d "RGY" test2.fa
+seqkit locate -d -p "RGY" test2.fa
 ```
 Option: -d (degenerate): R(A/G), Y(C/T)などIUPAC codeを解釈する。
 ### 8-3.	ミスマッチ許容位置検索
@@ -340,9 +341,11 @@ seqkit locate -m 1 -p "ATGC" test2.fa
 seqkit locate -p "ATGC" --bed test2.fa
 ```
 --bed: 結果をBEDファイルとして出力。
-### 8-5.	_In-Silico_ PCR (産物抽出)			配列を変えた
-   seqkit amplicon -F ATG -R AAC test2.fa
-   -F (forward), -R (reverse): プライマーを指定。
+### 8-5.	_In-Silico_ PCR (産物抽出)	
+```
+seqkit amplicon -F ATG -R AAC test2.fa
+```
+-F (forward), -R (reverse): プライマーを指定。
 ### 8-6.	増幅領域のみ出力（トリミング）
 ```
 seqkit amplicon -F ATG -R AAC --bed test2.fa
@@ -372,7 +375,7 @@ seqkit split -i test.fa
 -i (by-id): 1配列1ファイルにする。
 ### 9-4.	IDの接頭辞による分割
 ```
-seqkit split --by-id-prefix 3 test.fa
+seqkit split -i --by-id-prefix 3 test.fa
 ```
 解説: IDの先頭3文字が同じものを同じファイルに。
 
@@ -381,48 +384,48 @@ seqkit split --by-id-prefix 3 test.fa
 
 ### 10-1.	個数サンプリング
 ```
-seqkit sample -n 100 test.fa
+seqkit sample -n 10 2D2L_rep1_R1.paired.fastq
 ```
--n (number): 100本をランダム抽出。
+-n (number): 10本をランダム抽出。
 ### 10-2.	割合サンプリング
 ```
-seqkit sample -p 0.1 test.fa
+seqkit sample -p 0.1 2D2L_rep1_R1.paired.fastq
 ```
 -p (proportion): 10%を抽出。
 ### 10-3.	シード固定サンプリング
 ```
-seqkit sample -p 0.1 -s 11 test.fa
+seqkit sample -p 0.1 -s 11 2D2L_rep1_R1.paired.fastq
 ```
 -s: 乱数シード。再現性確保に必須。
 ### 10-4.	シャッフル
 ```
-seqkit shuffle -s 23 test.fa
+seqkit shuffle -s 23 2D2L_rep1_R1.paired.fastq
 ```
 -s: 乱数シード。再現性確保に必須。
 順序をランダムに混ぜる。
-### 10-5.	長さソート（昇順）dupがあるデータだと動かないようだ。
+### 10-5.	長さソート（昇順）
 ```
-seqkit sort -l test.fa
+seqkit sort -l test2.fa
 ```
  -l (by-length).
-### 10-6.	長さソート（降順）dupがあるデータだと動かないようだ。
+### 10-6.	長さソート（降順）
 ```
-seqkit sort -l -r test.fa
+seqkit sort -l -r test2.fa
 ```
 -r (reverse).
-### 10-7.	名前ソート　dupがあるデータだと動かないようだ。
+### 10-7.	名前ソート
 ```
-seqkit sort -n test.fa
+seqkit sort -n test2.fa
 ```
 -n (by-name).
-### 10-8.	配列ソート　dupがあるデータだと動かないようだ。
+### 10-8.	配列ソート　
 ```
-seqkit sort -s test.fa
+seqkit sort -s test2.fa
 ```
 -s (by-seq): 配列文字列でソート（重複確認前などに）。
 ### 10-9.	2段階ソート　dupがあるデータだと動かないようだ。
 ```
-seqkit sort -l -n test.fa
+seqkit sort -l -n test2.fa
 ```
 長さでソートし、同じ長さなら名前でソート。
 ## 11. translate コマンド：翻訳
