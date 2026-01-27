@@ -209,31 +209,250 @@ tab区切りの出力
 seqkit fx2tab -l -g test.fa
 ```
 -l (length), -g (gc): 列を追加して出力
-4-3.	名前・GC・長さのみ（配列なし）
+### 4-3.	名前・GC・長さのみ（配列なし）
 ```
 seqkit fx2tab -l -g -n -i test.fa
 ```
 -n (name): 名前を出力, -i (only-id): IDのみ
-4-4.	特定塩基の含有率カウント
+### 4-4.	特定塩基の含有率カウント
 ```
 seqkit fx2tab -B A test.fa
 ```
 -B (base-content): 指定した塩基（Aなど）の数をカウント
-4-5.	ヘッダー行の追加
+### 4-5.	ヘッダー行の追加
 ```
 seqkit fx2tab -H -l test.fa
 ```
 -H (header-line): 1行目に列名を出力（Pandas/R読み込み用）
-4-6.	平均クオリティ値の算出
+### 4-6.	平均クオリティ値の算出
 ```
 seqkit fx2tab -q -n -i test.fq
 ```
 -q (avg-qual): FASTQの平均クオリティ値を算出
-4-7.	配列ハッシュ値の計算
+### 4-7.	配列ハッシュ値の計算
 ```
 seqkit fx2tab -s test.fa
 ```
 -s (seq-hash): 配列のMD5ハッシュなどを計算（重複チェック用）
+
+## 5. subseq コマンド：部分配列抽出
+座標を指定して配列の一部を切り出します
+
+### 5-1.	先頭からの切り出し
+```
+seqkit subseq -r 1:10 test.fa
+```
+-r (region): 1-based index で指定
+### 5-2.	末尾からの切り出し
+```
+seqkit subseq -r -10:-1 test.fa
+```
+マイナス指定で末尾からカウント。
+### 5-3.	BEDファイルによる切り出し
+```
+seqkit subseq --bed regions.bed test.fa
+```
+--bed: chr start end 形式のファイルで指定。
+bed formatでの塩基の数え方に注意
+### 5-4.	フランキング領域（上流・下流）
+```
+seqkit subseq --bed regions.bed -u 10 -d 10 test.fa
+```
+-u (up-stream), -d (down-stream): 指定領域の前後を含める。
+### 5-5.	先頭トリミング(シーケンスreadとすべきでないものが含まれている場合)
+```
+seqkit subseq -r 20:-1 test.fa
+```
+先頭19bpを捨てて、20bp目から最後までを取得。
+
+## 6. replaceコマンド：置換・変異・編集
+ヘッダーや配列内容を書き換えます。
+【replace: ヘッダー・配列の正規表現置換】 
+### 6-1. IDのシンプル化
+基本的にheaderがdefault
+-sにすると配列が置換される
+```
+seqkit replace -p "\s.+" -r "" test.fa
+```
+最初のスペース以降を空文字に置換して削除。
+### 6-2. 正規表現によるID書き換え
+```
+seqkit replace -p "^(seq\d+).*" -r '$1' test.fa
+キャプチャグループ $1 を使ってIDを書き換える。
+```
+### 6-3. 連番IDの付与
+```
+seqkit replace -p ".+" -r "read_{nr}" test.fa
+```
+ {nr} は連番変数。read_1, read_2... となる。
+### 6-4. 配列内の塩基置換 (Nマスク)
+```
+seqkit replace -s -p "N" -r "A" test.fa
+```
+-s (seq): IDではなく配列を対象にする。NをAに置換。
+### 6-5. 特定モチーフのマスク
+```
+seqkit replace -s -p "ATGC" -r "NNNN" test.fa
+```
+制限酵素サイトなどをNでマスク等に活用。
+
+## 7. mutate コマンド：置換・変異・編集
+【mutate: ポイント変異・編集】
+### 7-1. ポイント変異導入 
+```
+seqkit mutate -p 10:A test.fa 
+```
+-p (point): 10番目の塩基をAにする
+### 7-2. 配列の削除 (Deletion)			範囲指定の記述を誤っている、修正した
+```
+seqkit mutate -d 2:3 test.fa
+```
+-d (delete): 2-3番目の2塩基削除
+### 7-3. 配列の挿入 (Insertion)
+```
+seqkit mutate -i 5:TTT test.fa
+```
+-i (insert): 5番目にTTTを挿入
+
+## 8. locate / amplicon コマンド：パターン検索　　まだ未検証、これ優先度低い
+配列上の特定の場所を探します。 DNA配列だけのtest2.faを使う必要がある
+
+### 8-1. モチーフ位置の検索
+```
+seqkit locate -p "ATGC" test2.fa	
+```
+出力: seqID, patternName, strand, start, end, matched
+### 8-2. 縮重塩基を含む検索
+```
+seqkit locate -p -d "RGY" test2.fa	マッチするものが複数ある配列に変更、説明も入れた
+```
+Option: -d (degenerate): R(A/G), Y(C/T)などIUPAC codeを解釈する。
+### 8-3. ミスマッチ許容位置検索
+```
+seqkit locate -m 1 -p "ATGC" test2.fa
+```
+-m: ミスマッチ数。
+### 8-4. BED形式での出力
+```
+seqkit locate -p "ATGC" --bed test2.fa
+```
+--bed: 結果をBEDファイルとして出力。
+### 8-5 In-Silico PCR (産物抽出)			配列を変えた
+   seqkit amplicon -F ATG -R AAC test2.fa
+   -F (forward), -R (reverse): プライマーを指定。
+### 8-6 増幅領域のみ出力（トリミング）
+```
+seqkit amplicon -F ATG -R AAC --bed test2.fa
+```
+プライマー領域を除いた増幅部分の座標を取得。
+### 8-7 ミスマッチ許容PCR
+```
+seqkit amplicon -m 2 -F ATG -R AAC test2.fa
+```
+プライマーのマッチングを緩くする。
+### 9. split コマンド：ファイル分割
+巨大なファイルを扱いやすいサイズに分割します。
+### 9-1. 部分数指定分割
+```
+seqkit split -p 4 test.fa
+```
+-p (parts): 4ファイルに均等分割。
+### 9-2. 配列数指定分割
+```
+seqkit split -s 1000 test.fa
+```
+-s (size): 1ファイルあたり1000配列に分割。
+### 9-3. IDごとの分割
+```
+seqkit split -i test.fa
+```
+-i (by-id): 1配列1ファイルにする。
+### 9-4. IDの接頭辞による分割
+```
+seqkit split --by-id-prefix 3 test.fa
+```
+解説: IDの先頭3文字が同じものを同じファイルに。
+
+## 10. sample / shuffle / sort コマンド：順序と抽出
+データの並び替えやサンプリングを行います。
+
+### 10-1. 個数サンプリング
+```
+seqkit sample -n 100 test.fa
+```
+-n (number): 100本をランダム抽出。
+### 10-2. 割合サンプリング
+```
+seqkit sample -p 0.1 test.fa
+```
+-p (proportion): 10%を抽出。
+### 10-3. シード固定サンプリング
+```
+seqkit sample -p 0.1 -s 11 test.fa
+```
+-s: 乱数シード。再現性確保に必須。
+### 10-4. シャッフル
+```
+seqkit shuffle -s 23 test.fa
+```
+-s: 乱数シード。再現性確保に必須。
+順序をランダムに混ぜる。
+### 10-5. 長さソート（昇順）dupがあるデータだと動かないようだ。
+```
+seqkit sort -l test.fa
+```
+ -l (by-length).
+### 10-6. 長さソート（降順）dupがあるデータだと動かないようだ。
+```
+seqkit sort -l -r test.fa
+```
+-r (reverse).
+### 10-7. 名前ソート　dupがあるデータだと動かないようだ。
+```
+seqkit sort -n test.fa
+```
+-n (by-name).
+### 10-8. 配列ソート　dupがあるデータだと動かないようだ。
+```
+seqkit sort -s test.fa
+```
+-s (by-seq): 配列文字列でソート（重複確認前などに）。
+### 10-9. 2段階ソート　dupがあるデータだと動かないようだ。
+```
+seqkit sort -l -n test.fa
+```
+長さでソートし、同じ長さなら名前でソート。
+## 11. translate コマンド：翻訳
+DNAをアミノ酸配列に変換します。
+### 11-1. 標準翻訳
+```
+seqkit translate test.fa
+```
+Standard Genetic Code (table 1) を使用。
+### 11-2. 翻訳テーブル指定
+```
+seqkit translate -T 2 test.fa
+```
+-T: NCBI Genetic Code番号（2=脊椎動物ミトコンドリアなど）。
+### 11-3. フレーム指定
+```
+seqkit translate -f 3 test.fa
+```
+-f: 1, 2, 3, -1, -2, -3 を指定可能。
+### 11-4. ストップコドンの除去
+```
+seqkit translate --trim test.fa
+```
+--trim: 末尾の * を削除して出力。
+
+
+
+
+
+
+
+
+
 
 
 
