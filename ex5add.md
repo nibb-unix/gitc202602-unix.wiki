@@ -19,11 +19,13 @@ hifi1000.fastq
 ```
 
 
-# 1. stats コマンド：統計・概観
+## 1. stats コマンド：統計・概観
 データの全体像（本数、長さ、クオリティなど）を把握する。
 
-## 1-1.	基本統計
+### 1-1.	基本統計
+```
 seqkit stats test.fa
+```
 file, format, type, num_seqs, sum_len, min_len, avg_len, max_len
 の統計指標を表示
 
