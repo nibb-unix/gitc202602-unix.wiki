@@ -70,53 +70,83 @@ seqkit stats test.fa.gz
 
 ### 2-1. 逆相補鎖 (Reverse Complement)
 ```
-	seqkit seq -r -p test.fa
+seqkit seq -r -p test.fa
 ```
-	-r (reverse): 逆順, -p (complement): 相補鎖。
+-r (reverse): 逆順, -p (complement): 相補鎖。
 ### 2-2. DNA → RNA変換
-	seqkit seq --dna2rna test.fa
-	T を U に変換。
+```
+seqkit seq --dna2rna test.fa
+```
+T を U に変換。
 ### 2-3. RNA → DNA変換　　これも与えたファイルの始めがDNAだとそこでRNA配列でないと出て変換しないのでtest.faではダメ
-	echo -e ">tmp1_rnaseq\nAUGCCGU" > tmp1.fa   #tempolaryにtmp1.faを作成
-	seqkit seq --rna2dna tmp.fa
-	U を T に変換。
+```
+echo -e ">tmp1_rnaseq\nAUGCCGU" > tmp1.fa   #tempolaryにtmp1.faを作成
+seqkit seq --rna2dna tmp.fa
+```
+U を T に変換。
 ### 2-4. 小文字化
-	seqkit seq -l test.fa
-	-l (lower-case): 全て小文字に。
+```
+seqkit seq -l test.fa
+```
+-l (lower-case): 全て小文字に。
 ### 2-5. 大文字化
-	seqkit seq -u test.fa
-	-u (upper-case): 全て大文字に（ソフトマスク解除）。
+```
+seqkit seq -u test.fa
+```
+-u (upper-case): 全て大文字に（ソフトマスク解除）。
 ### 2-6. 行化 
-	seqkit seq -w 0 test.fa　　　これはこのテストデータでは見ても違いが分からんな。分かる長さにするのが良い
-	-w 0: 改行幅を0（無制限）にして1行にする。
+```
+seqkit seq -w 0 test.fa　　　これはこのテストデータでは見ても違いが分からんな。分かる長さにするのが良い
+```
+w 0: 改行幅を0（無制限）にして1行にする。
 ### 2-7. 折り返し
-	 seqkit seq -w 12 test.fa    折り返しが分かりやすいように-w 12にした。
-	-w 12: 12文字ごとに改行を入れる（標準的なFASTA）。
+```
+seqkit seq -w 12 test.fa
+```
+-w 12: 12文字ごとに改行を入れる（標準的なFASTA）。
+```
 ### 2-8. ギャップ除去
-	 echo -e ">test1_rna\nATG .-CCGT" > tmp2.fa   #tempolaryにtmp2.faを作成
-	 seqkit seq -g tmp2.fa
-	-g (remove-gaps): - や . やスペースを削除。
+```
+echo -e ">test1_rna\nATG .-CCGT" > tmp2.fa   #tempolaryにtmp2.faを作成
+seqkit seq -g tmp2.fa
+```
+-g (remove-gaps): - や . やスペースを削除。
 ### 2-9. 最短長フィルタ
-	seqkit seq -m 100 test.fa 
-	-m (min-len): 100bp未満を除外。
+```
+seqkit seq -m 100 test.fa 
+```
+-m (min-len): 100bp未満を除外。
 ### 2-10. 最長長フィルタ
-	seqkit seq -M 1000 test.fa
-	-M (max-len): 1000bp超を除外。
+```
+seqkit seq -M 1000 test.fa
+```
+-M (max-len): 1000bp超を除外。
 ### 2-11. クオリティフィルタ
-	seqkit seq -Q 20 test.fq
-	-Q (min-qual): 平均クオリティが20未満のリードを破棄。
+```
+seqkit seq -Q 20 test.fq
+```
+-Q (min-qual): 平均クオリティが20未満のリードを破棄。
 ### 2-12. 空配列の除去
-	seqkit seq -m 1 test.fa
-	長さが0の配列を除くには最小長1を指定。
+```
+seqkit seq -m 1 test.fa
+```
+長さが0の配列を除くには最小長1を指定。
 ### 2-13. 名前のみ出力
-	seqkit seq -n test.fa
-	-n (name): 配列を表示せずIDのみ出力。
+```
+seqkit seq -n test.fa
+```
+-n (name): 配列を表示せずIDのみ出力。
+```
 ### 2-14. 配列のみ出力
-	seqkit seq -s test.fa
-	-s (seq): ヘッダーを表示せず配列のみ出力。
+```
+seqkit seq -s test.fa
+```
+-s (seq): ヘッダーを表示せず配列のみ出力。
 ### 2-15. IDのみ抽出（Description削除）
-	seqkit seq -i test.fa
-	-i (only-id): ヘッダーの最初のスペース以降（説明文）を削除
+```
+seqkit seq -i test.fa
+```
+-i (only-id): ヘッダーの最初のスペース以降（説明文）を削除
 
 
 
