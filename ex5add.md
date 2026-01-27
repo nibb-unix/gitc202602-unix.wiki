@@ -63,16 +63,9 @@ seqkit stats -aT test.fa
 ```
 seqkit stats -aT test.fa|cut -f 1,2,3,4,5,6,7,8,9,10,11,12,13,14
 ```		
-
-### 1-5.	並列処理による高速化
+### 1-5.	圧縮ファイルの自動認識
 ```
-seqkit stats -j 4 test.fa
-```
--j : 使用スレッド数（デフォルト4）, 巨大ファイル時に利用、あまり効果ないようだ
-
-### 1-6.	圧縮ファイルの自動認識
-```
-seqkit stats test.fa.gz
+seqkit stats hifi1000.fastq.gz
 ```
 .gz を解凍せずにそのまま利用できる。
 
@@ -89,10 +82,10 @@ seqkit seq -r -p test.fa
 seqkit seq --dna2rna test.fa
 ```
 T を U に変換。
-### 2-3.	RNA → DNA変換　　これも与えたファイルの始めがDNAだとそこでRNA配列でないと出て変換しないのでtest.faではダメ
+### 2-3.	RNA → DNA変換
 ```
 echo -e ">tmp1_rnaseq\nAUGCCGU" > tmp1.fa   #tempolaryにtmp1.faを作成
-seqkit seq --rna2dna tmp.fa
+seqkit seq --rna2dna tmp1.fa
 ```
 U を T に変換。
 ### 2-4.	小文字化
@@ -107,7 +100,7 @@ seqkit seq -u test.fa
 -u (upper-case): 全て大文字に（ソフトマスク解除）。
 ### 2-6.	行化 
 ```
-seqkit seq -w 0 test.fa　　　＃＃＃これはこのテストデータでは見ても違いが分からない。分かる長さにする必要があるだろう。要検討。
+seqkit seq -w 0 test.fa
 ```
 w 0: 改行幅を0（無制限）にして1行にする。
 ### 2-7.	折り返し
