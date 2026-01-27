@@ -2,7 +2,7 @@
 
 （以下の実践演習はローカルPC上で行うこと）
 
-UNIXコマンドプロンプトで ```gitc/data/9_ex/rnaseq``` に移動せよ。
+UNIXコマンドプロンプトで ```gitc/data/8_ex/rnaseq``` に移動せよ。
 
 ---
 
