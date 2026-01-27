@@ -146,6 +146,7 @@ seqkit seq -i test.fa
 ```
 -i (only-id): ヘッダーの最初のスペース以降（説明文）を削除
 
+<img width="1287" height="956" alt="image" src="https://github.com/user-attachments/assets/29a1ff16-03eb-4f31-b857-ab2388d9f0d3" />
 
 
 
