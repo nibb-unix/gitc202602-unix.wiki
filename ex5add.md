@@ -135,7 +135,6 @@ seqkit seq -m 1 test.fa
 seqkit seq -n test.fa
 ```
 -n (name): 配列を表示せずIDのみ出力。
-```
 ### 2-14. 配列のみ出力
 ```
 seqkit seq -s test.fa
