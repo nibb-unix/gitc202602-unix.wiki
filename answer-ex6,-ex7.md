@@ -21,13 +21,13 @@
     ```
 5. 省略 操作がわからなくなったらテキストを参照
 
-6. 修正された example_EX.sh は下記の通りとなる
+6. 修正された exampleEX.sh は下記の通りとなる
 
 ```
 #!/bin/sh
 
 # リスト内のファイルを順番にチェックする
-for f in human_chr1.gtf missing.txt; do  # 修正1: do を追加
+for f in human_chr1.gtf missing.txt; do  # 修正1: ; do を追加
     if [ -f "$f" ]; then                 # 修正2: [ ] の内側にスペースを追加
         echo "$f を発見しました。"
         wc -l "$f"                       # 修正3: 変数 $f に修正
