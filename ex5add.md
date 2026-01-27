@@ -104,7 +104,6 @@ w 0: 改行幅を0（無制限）にして1行にする。
 seqkit seq -w 12 test.fa
 ```
 -w 12: 12文字ごとに改行を入れる（標準的なFASTA）。
-```
 ### 2-8. ギャップ除去
 ```
 echo -e ">test1_rna\nATG .-CCGT" > tmp2.fa   #tempolaryにtmp2.faを作成
