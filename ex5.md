@@ -356,7 +356,7 @@ seqkit amplicon -F ATG -R AAC --bed test2.fa
 seqkit amplicon -m 2 -F ATG -R AAC test2.fa
 ```
 プライマーのマッチングを緩くする。
-### 9. split コマンド：ファイル分割
+## 9. split コマンド：ファイル分割
 巨大なファイルを扱いやすいサイズに分割します。
 ### 9-1.	部分数指定分割
 ```
