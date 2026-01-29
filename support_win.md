@@ -39,6 +39,7 @@ sudo apt install cutadapt
 sudo apt install fastqc
 sudo apt install wget
 sudo apt install python3-pip
+sudo apt install blast # 2026/1/29追記
 ```
 
 ### Step 2: Pythonライブラリのインストール
