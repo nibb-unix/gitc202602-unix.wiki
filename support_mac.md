@@ -81,6 +81,7 @@ brew install seqkit
 brew install cutadapt
 brew install sratoolkit
 brew install samtools
+brew install blast # 2026/01/29追記
 ```
 
 ---
