@@ -384,22 +384,22 @@ seqkit split -i --by-id-prefix 3 test.fa
 
 ### 10-1.	個数サンプリング
 ```
-seqkit sample -n 10 2D2L_rep1_R1.paired.fastq
+seqkit sample -n 10 2D2L_rep1_R1.fastq
 ```
 -n (number): 10本をランダム抽出。
 ### 10-2.	割合サンプリング
 ```
-seqkit sample -p 0.1 2D2L_rep1_R1.paired.fastq
+seqkit sample -p 0.1 2D2L_rep1_R1.fastq
 ```
 -p (proportion): 10%を抽出。
 ### 10-3.	シード固定サンプリング
 ```
-seqkit sample -p 0.1 -s 11 2D2L_rep1_R1.paired.fastq
+seqkit sample -p 0.1 -s 11 2D2L_rep1_R1.fastq
 ```
 -s: 乱数シード。再現性確保に必須。
 ### 10-4.	シャッフル
 ```
-seqkit shuffle -s 23 2D2L_rep1_R1.paired.fastq
+seqkit shuffle -s 23 2D2L_rep1_R1.fastq
 ```
 -s: 乱数シード。再現性確保に必須。
 順序をランダムに混ぜる。
