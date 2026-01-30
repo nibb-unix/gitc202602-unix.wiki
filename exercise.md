@@ -29,5 +29,5 @@
 * [[answer ex5.2|ex5.2]]  -- 復習問題5 バイオインフォマティクス基本ツール(回答併記)
 * [[answer ex6|answer-ex6]] -- ex6 解答
 * [[answer ex7|answer-ex7]] -- ex7 解答
-* [[answer ex_P1|answer ex_P1]] -- 実践演習1 解答
-* [[answer ex_P2|answer ex_P2]] -- 実践演習2 解答
+* [[answer case1|answer case1]] -- 実践演習1 解答
+* [[answer case2|answer case2]] -- 実践演習2 解答
