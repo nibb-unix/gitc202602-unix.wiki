@@ -44,7 +44,7 @@
   * 前半 [バイオインフォマティクス 基本ツール](https://github.com/nibb-unix/gitc202602-unix/blob/main/textbook/5.1_%E5%9F%BA%E6%9C%AC%E3%83%84%E3%83%BC%E3%83%AB.pdf)
   * 後半 [バイオインフォマティクス 基本ツール ホモロジー検索](https://github.com/nibb-unix/gitc202602-unix/blob/main/textbook/5.2_BLAST.pdf)
 * [エディタとスクリプト](https://github.com/nibb-unix/gitc202602-unix/blob/main/textbook/6_editor.pdf)
-* [UNIXによるテキストファイル処理]
+* [UNIXによるテキストファイル処理](https://github.com/nibb-unix/gitc202602-unix/blob/main/textbook/7_text.pdf)
 * [おわりに]
 
 ### 講義資料補足
