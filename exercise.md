@@ -25,7 +25,7 @@
 * [[answer ex2|answer-ex2]] -- ex2 解答
 * [[answer ex3|answer-ex3]] -- ex3 解答
 * [[answer ex4|answer-ex4]] -- ex4 解答
-* [[answer ex5.1|answer-ex5]] -- ex5 解答
+* [[answer ex5.1|answer-ex5.1]] -- ex5 解答
 * [[answer ex5_2|ex5.2]]  -- 復習問題5 バイオインフォマティクス基本ツール(回答併記)
 * [[answer ex6|answer-ex6]] -- ex6 解答
 * [[answer ex7|answer-ex7]] -- ex7 解答
