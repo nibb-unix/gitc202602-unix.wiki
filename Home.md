@@ -63,9 +63,7 @@
 * [[Exercise|exercise]]
 
 ## サンプルデータ
-* [[サンプルデータ|sample-data]]
-
-サンプルデータについては1/30(金) 15:00までにアップロード予定です。
+* [サンプルデータ](https://www.nibb.ac.jp/gitc/dataset/gitc202602.html)]]
 
 ## よくある質問
 * [[FAQ|faq]]
