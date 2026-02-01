@@ -4,7 +4,8 @@
 例:  ```~/gitc/data/5_ngs``` 等と記載している場合、利用者各自の判断で ```~/Desktop/gitc/data/5_ngs``` と読み替える など。
 
 ```
-~/gitc/data/5_ngs``` に移動せよ 
+~/gitc/data/5_ngs
+``` に移動せよ 
 
 ---
 
