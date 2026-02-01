@@ -92,22 +92,19 @@
 
     * 回帰直線の有意性については、```summary``` で確認する。出力結果の最後の行からp-value は0.3965 と有意水準より大きいので、有意ではない。
 
-3. gender によってデータを分割すると、stage による違いが観察されなくなった。これは、もともと観察されたstage III でのgene1 の発現量の減少は、stage III の患者がgene1の発現が低い女性に偏っているためであることを示唆している。このことは
+3. a) tissueでの色付け: 
+
+        plot(gene_exp.prcomp$x[,c(1,2)],col=cancer$tissue)
+
+   b) genderでの色付け: 
+
+        plot(gene_exp.prcomp$x[,c(1,2)],col=cancer$gender)
+
+   第１主成分はtissue (tumorかnormalか）、第２主成分はgender（maleかfemaleか）を反映している。
+
+4. gender によってデータを分割すると、stage による違いが観察されなくなった。これは、もともと観察されたstage III でのgene1 の発現量の減少は、stage III の患者がgene1の発現が低い女性に偏っているためであることを示唆している。このことは
 ```subset(cancer, stage=="stage III")``` によって確認できる。
 
-4. 
-    1. ,ii : ```cancer``` から5〜10 カラムを抜き出して変数 ```expr``` に代入し、```cor```を実行する。
-
-        ```
-        expr <- cancer[,5:10]
-        cor(expr)
-        ```
-
-    3. 相関係数の絶対値が0.5 以上であるかどうかは、以下のコマンドで調べられる。 
-
-        ```
-        abs(cor(expr)) >= 0.5
-        ```
 
 ##### （関数の作成）
 1. 関数は以下の通り。ただし仮引数 ```x``` は（関数内で一貫していれば）どんな名前に置き換えてもよい。```RMS(1:5)``` の値は 3.316625 となる。
