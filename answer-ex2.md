@@ -34,6 +34,11 @@
       ```
     2. ```order``` を使って並べ替えの位置情報を取得し、その順にUSArrestsの行を並べ替える。
       ```
+     murder_order <- order(USArrests$Murder,decreasing=TRUE)
+     USArrests[murder_order,]
+      ```
+     murder_orderを介さずに1行にまとめてもよい。
+      ```
      USArrests[order(USArrests$Murder,decreasing=TRUE),]
       ```
 
