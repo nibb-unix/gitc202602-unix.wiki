@@ -7,8 +7,9 @@
 
 ---
 
-```~~2D2L_rep1_R1.fastq``` と ```2D2L_rep1_R2.fastq``` ファイルはアラビドプシスの発芽・緑化後の芽⽣えをサンプリング、ライブラリー作製した paired-end read (76base x2) の RNA-Seq の⽣リードの fastq ファイルである。```cutadapt``` のパラメータは以下を参考にせよ。~~
-
+```
+~~2D2L_rep1_R1.fastq``` と ```2D2L_rep1_R2.fastq``` ファイルはアラビドプシスの発芽・緑化後の芽⽣えをサンプリング、ライブラリー作製した paired-end read (76base x2) の RNA-Seq の⽣リードの fastq ファイルである。```cutadapt``` のパラメータは以下を参考にせよ。
+~~
 ```
 ~~
 -q 30
