@@ -28,9 +28,14 @@
     * 値は 24.05638 23.65213 23.45671 ... 22.19570 22.26216 となる。
 
 3.
-    ```
-    USArrests[order(USArrests$Murder,decreasing=TRUE),]
-    ```
+    1. 
+      ```
+      sort(USArrests$Murder,decreasing=TRUE)
+      ```
+    2. ```order``` を使って並べ替えの位置情報を取得し、その順にUSArrestsの行を並べ替える。
+      ```
+     USArrests[order(USArrests$Murder,decreasing=TRUE),]
+      ```
 
 ##### (統計解析編）
 1.
