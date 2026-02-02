@@ -32,7 +32,7 @@
 * [演習環境への移動](https://github.com/nibb-unix/gitc202602-unix/blob/main/documents/%E6%BC%94%E7%BF%92%E7%92%B0%E5%A2%83%E3%81%B8%E3%81%AE%E7%A7%BB%E5%8B%95.pdf) (聴講生の方は1日目開始前までに必ず目を通してください)
 * [GITC概要] 後日アップロードいたします。今しばらくお待ちください。
 * [UNIX基本コマンド](https://github.com/nibb-unix/gitc202602-unix/blob/main/textbook/1_unix.pdf)
-* [R入門](https://github.com/nibb-unix/gitc202602-unix/blob/main/textbook/2_R.pdf)
+* [R入門](https://github.com/nibb-unix/gitc202602-unix/blob/main/textbook/2_R.pdf) 2/2(月) 09:40 内容更新
 * [統計学入門](https://github.com/nibb-unix/gitc202602-unix/blob/main/textbook/3_%E7%B5%B1%E8%A8%88%E5%AD%A6%E5%85%A5%E9%96%80.pdf)
 
 ### 2/5分
@@ -40,7 +40,7 @@
   * [[補足|suppl]] 公的データベースからのRNA-Seqデータのダウンロード
 * バイオインフォマティクス 基本ツール
   * 前半 [バイオインフォマティクス 基本ツール](https://github.com/nibb-unix/gitc202602-unix/blob/main/textbook/5.1_%E5%9F%BA%E6%9C%AC%E3%83%84%E3%83%BC%E3%83%AB.pdf)
-  * 後半 [バイオインフォマティクス 基本ツール ホモロジー検索] 後日アップロードいたします。今しばらくお待ちください。
+  * 後半 [バイオインフォマティクス 基本ツール ホモロジー検索](https://github.com/nibb-unix/gitc202602-unix/blob/main/textbook/5.2_BLAST.pdf) 2/2(月)09:40更新 
 * [エディタとスクリプト](https://github.com/nibb-unix/gitc202602-unix/blob/main/textbook/6_editor.pdf)
 * [UNIXによるテキストファイル処理](https://github.com/nibb-unix/gitc202602-unix/blob/main/textbook/7_text.pdf)
 * [おわりに] 講義当日にアップロードいたします。
