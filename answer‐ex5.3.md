@@ -20,4 +20,10 @@
 
    1.
       ```
-      tblastn -query sce.fa -db sce_chr1 -outfmt 6
+      tblastn -query sce.fa -db sce_chr1 -outfmt 6 -num_threads 4 > sce_chr1.blastout
+      ```
+
+    1. UNIXコマンド
+    ```
+    awk '$3>=98{print}' sce_chr1.blastout | sort -k 9,9n
+    ```
