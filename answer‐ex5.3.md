@@ -13,18 +13,17 @@
       blastp -query spo_all.fa -db sce -num_threads 8 -outfmt 6 -evalue 0.001 -max_target_seqs 10 > spo_sce.blastout
       ```
 3.
-   1.
+   1. インデックスを作成
       ```
-      formatdb -in sce_chr1.fa -out sce_chr -dbtype nucl
-      ```
-
-   1.
-      ```
-      tblastn -query sce.fa -db sce_chr1 -outfmt 6 -num_threads 4 > sce_chr1.blastout
+      makeblastdb -in sce_chr1.fa -out sce_chr -dbtype nucl
       ```
 
-    1. 
-　UNIXコマンドの場合
+   1.
+      ```
+      tblastn -query sce.fa -db sce_chr1 -outfmt 6 -num_threads 4 -evalue 1e-20 > sce_chr1.blastout
+      ```
+
+    1. UNIXコマンドの場合
 ```
     　awk '$3>=98{print}' sce_chr1.blastout | sort -k 9,9n | head -6
 ```
