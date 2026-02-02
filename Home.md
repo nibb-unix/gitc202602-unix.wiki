@@ -41,7 +41,9 @@
 * バイオインフォマティクス 基本ツール
   * 前半 [バイオインフォマティクス 基本ツール](https://github.com/nibb-unix/gitc202602-unix/blob/main/textbook/5.1_%E5%9F%BA%E6%9C%AC%E3%83%84%E3%83%BC%E3%83%AB.pdf)
   * 後半 [バイオインフォマティクス 基本ツール ホモロジー検索](https://github.com/nibb-unix/gitc202602-unix/blob/main/textbook/5.2_BLAST.pdf) 2/2(月)09:40更新
-    * 追加データセット: [spo_all.fa](https://github.com/nibb-unix/gitc202602-unix/blob/main/documents/spo_all.fa) Download raw fileからダウンロードをお願いします。
+    * 追加データのダウンロードをお願いします。(Download raw fileからダウンロード)
+      * [spo_all.fa](https://github.com/nibb-unix/gitc202602-unix/blob/main/documents/spo_all.fa) 
+      * [sce_chr1.fa](https://github.com/nibb-unix/gitc202602-unix/blob/main/documents/sce_chr1.fa)
     * BLASTのインストールをお願いします。
       * mac: ```blew install blast```
       * win: ```sudo apt install blast```
