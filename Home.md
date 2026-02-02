@@ -45,7 +45,7 @@
       * [spo_all.fa](https://github.com/nibb-unix/gitc202602-unix/blob/main/documents/spo_all.fa) 
       * [sce_chr1.fa](https://github.com/nibb-unix/gitc202602-unix/blob/main/documents/sce_chr1.fa)
     * BLASTのインストールをお願いします。
-      * mac: ```blew install blast```
+      * mac: ```brew install blast```
       * win: ```sudo apt install blast```
 * [エディタとスクリプト](https://github.com/nibb-unix/gitc202602-unix/blob/main/textbook/6_editor.pdf)
 * [UNIXによるテキストファイル処理](https://github.com/nibb-unix/gitc202602-unix/blob/main/textbook/7_text.pdf)
