@@ -10,7 +10,7 @@
 
 2. 
       ```
-      blastp -query spo_all.fa -db sce -num_threads 8 -outfmt 6 -evalue 0.001 -max_target_seqs 10 > spo_sce.blastout
+      blastp -query spo_all.fa -db sce -num_threads '8 std stitle' -outfmt 6 -evalue 0.001 -max_target_seqs 10 > spo_sce.blastout
       ```
 3.
    1. インデックスを作成
