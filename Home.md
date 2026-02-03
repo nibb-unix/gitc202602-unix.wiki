@@ -30,7 +30,7 @@
 
 ### 2/4分
 * [演習環境への移動](https://github.com/nibb-unix/gitc202602-unix/blob/main/documents/%E6%BC%94%E7%BF%92%E7%92%B0%E5%A2%83%E3%81%B8%E3%81%AE%E7%A7%BB%E5%8B%95.pdf) (聴講生の方は1日目開始前までに必ず目を通してください)
-* [GITC概要] 後日アップロードいたします。今しばらくお待ちください。
+* [GITC概要](https://github.com/nibb-unix/gitc202602-unix/blob/main/textbook/0_intro.pdf) 2/3(火) 16:15 更新 
 * [UNIX基本コマンド](https://github.com/nibb-unix/gitc202602-unix/blob/main/textbook/1_unix.pdf)
 * [R入門](https://github.com/nibb-unix/gitc202602-unix/blob/main/textbook/2_R.pdf) 2/2(月) 09:40 内容更新
 * [統計学入門](https://github.com/nibb-unix/gitc202602-unix/blob/main/textbook/3_%E7%B5%B1%E8%A8%88%E5%AD%A6%E5%85%A5%E9%96%80.pdf)
