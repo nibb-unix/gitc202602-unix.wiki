@@ -32,6 +32,54 @@ colnames(g1_data) <- gsub(
 )
 ```
 
+## スライド24
+1. 反復データの散布図を描画する
+2. 個々のデータの分布を確認する
+3. 分布をもとに相関係数を求める
+
+以下のコードのタイピングを簡便にするために、初めにこの例で繰り返し使用するデータをオブジェクトとして定義しておく：
+```R
+col0_1 <- g1_data[,1]
+col0_2 <- g1_data[,9]
+```
+
+### 1. 反復データの散布図を描画する
+```R
+plot(x=col0_1, y=col0_2)
+# 軸にラベルもつけたい人は
+# plot(x=col0_1, y=col0_2, xlab="Col-0 rep1", ylab="Col-0 rep2")
+```
+
+### 2. 個々のデータの分布を確認する
+```R
+# 複数のサンプルの分布を同じ横軸（階級）で比較するために一旦、全データでヒストグラムを計算しておく
+hist_data <- hist(unlist(g1_data))
+layout(matrix(1:2, nrow=2))
+hist(col0_1, breaks=hist_data$breaks)
+abline(v=mean(col0_1), lty=2)
+hist(col0_2, breaks=hist_data$breaks)
+abline(v=mean(col0_2), lty=2)
+```
+
+### 3. 分布をもとに相関係数を求める
+```R
+cor(x=col0_1, y=col0_2)
+cor(col0_1, col0_2, method="spearman")
+```
+
+
+## スライド 25-29の内容
+col0_rps2_data <- g1_data[,c(1,7,9,15,17,23)]
+cor_table <- cor(col0_rps2_data)
+dis_table <- as.dist(1-cor_table)
+plot(hclust(dis_table))
+
+
+
+
+
+
+
 
 
 
