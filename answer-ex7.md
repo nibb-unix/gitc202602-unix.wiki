@@ -1,12 +1,12 @@
 ### 復習問題7 UNIX によるテキストファイル処理
 
-1. ```grep '^@' ex7.sam```
+1. ```awk '{print $1}' spo-sce.blastout | head```
 
-1. ```grep -v '^@' ex7.sam > ex7_2.sam```
+1. ```awk '$11 < 1.0e-10' spo-sce.blastout | head```
 
-1. ```awk '{print $2}' ex7_2.sam```
+1. ```grep 'spo:NP_001018187.2' spo-sce.blastout```
 
-1. ```awk '{print $2}' ex7_2.sam | sort | uniq```
+1. ```awk 'prev!=$1{print; prev=$1}' sce-spo.blastout```
 
-5. <u>＊</u>　２カラム⽬の値が「4」である、フラグメント名を抽出することになる
-    * ```awk '$2==4 {print}' ex7_2.sam | awk '{print $1}'```
+5. <u>＊</u>　該当するカラムは1,2,11,13番目になる。
+    * ```awk 'prev!=$1{print $1,$2,$11,$13; prev=$1}' sce-spo.blastout```
