@@ -81,7 +81,7 @@ plot(hclust(dis_table))
 データセット`sato_et_al_2010_plos_pathog_exp-ratio_small.tsv`(61遺伝子x8遺伝子型）をRで読み込んで、`image`関数、`heatmap`関数で可視化し、`image`関数と`heatmap`関数の違いを確認する。
 
 ```R
-ex3_dir     <- "~/Desktop/gitc/data/3-statistics/"
+ex3_dir         <- "~/Desktop/gitc/data/3_statistics"
 data_small_path <- file.path(ex3_dir, "sato_et_al_2010_plos_pathog_exp-ratio_small.tsv")
 
 small_data <- read.delim(
