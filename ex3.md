@@ -19,7 +19,7 @@
 ## 演習問題
 * 準備: コース講義中に受講生が取り組む際には時間の都合上、以下のコードをRコンソールにペーストして実行して下さい。
 ```R
-ex3_dir <- "~/Desktop/gitc/data/3-statistics/"
+ex3_dir <- "~/Desktop/gitc/data/3_statistics/"
 setwd(ex3_dir)
 norm_data <- read.delim(
   "./sato_et_al_2010_plos_pathog_SBQed.tsv", 
