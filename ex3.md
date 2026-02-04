@@ -25,7 +25,7 @@ norm_data <- read.delim(
   "./sato_et_al_2010_plos_pathog_SBQed.tsv", 
   header=TRUE, row.names=1
 )
-exp_data <- dat[, grep("_exp_val$", colnames(norm_dat))]
+exp_data <- norm_dat[, grep("_exp_val$", colnames(norm_dat))]
 g1_data  <- exp_data[,grep("^g01_", colnames(exp_data))]
 colnames(g1_data) <- gsub(
   "(g\\d{2}_|_Pst.aR2_6h_exp_val)",
