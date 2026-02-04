@@ -200,7 +200,7 @@ seqkit grep -s -i -p "atgc" test.fa
 ```
 -i (ignore-case): ケースインセンシティブ検索
 
-## 4. fx2tab / tab2fx コマンド：表形式変換・メタデータ抽出
+## 4. fx2tabコマンド：表形式変換・メタデータ抽出
 FASTA/Qをタブ区切りテキストに変換し、長さやGC含量などの情報を抽出します。
 
 ### 4-1.	基本のTab変換
@@ -423,7 +423,7 @@ seqkit sort -n test2.fa
 seqkit sort -s test2.fa
 ```
 -s (by-seq): 配列文字列でソート（重複確認前などに）。
-### 10-9.	2段階ソート　dupがあるデータだと動かないようだ。
+### 10-9.	2段階ソート
 ```
 seqkit sort -l -n test2.fa
 ```
