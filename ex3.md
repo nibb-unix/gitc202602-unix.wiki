@@ -1,8 +1,9 @@
 # 演習問題３　統計学入門
 ## 目標
 - 多数の行、列から構成される数値データを可視化する。
-- 多数の行、列から構成される数値データの特徴を可視化する。
-- 多数の行、列から構成される数値データの低次元表現を計算し、可視化する。
+- 多数の行、列から構成される数値データの特徴・低次元表現を計算し、可視化する。
+- シミュレーションを通して帰無仮説の概念と第一種過誤率を理解し、帰無仮説下でのp値の分布を学ぶ
+- 自身が着目する統計量についての帰無仮説の設定と得られた統計量の評価を、遺伝子発現データ・並べ替え検定を通じて実践する
 
 ## 使用データセットの説明
 シロイヌナズナの自然免疫応答に関わる遺伝子の変異体にバクテリアを接種して６時間後のトランスクリプトームデータ([Sato et al. (2010)](https://journals.plos.org/plospathogens/article?id=10.1371/journal.ppat.1001011))。
@@ -129,7 +130,7 @@ rowClusters <- hclust(
 [補足] コサイン係数の扱いを検討する。コサイン係数は-1から1までの範囲の有理数をとり、コサイン係数=1は２つのプロファイルの角が0°、コサイン係数=-1は180°、コサイン係数=0は90°（直角、独立）である。今回のデータは野生型と変異体の発現プロファイルの対数比であり、ある遺伝子Aから計算したコサイン係数=1の遺伝子Bとコサイン係数=-1の遺伝子Cがある場合には、遺伝子B、Cは対数比の+/-が反転した遺伝子である。
 ![cosine_theta_image_](https://github.com/user-attachments/assets/6a684ec7-0dac-491a-82b2-2b61ec579004)
 
-研究者がこれらA、B、Cをどのようにクラスリングしたいかは目的による。ある転写制御メカニズムによって同時に制御される状況（活性化・抑制）をまとめる形で解析したい場合、分けて解析したい場合などがそれにあたる。ここでは、それぞれを想定してコサイン係数の扱いを例示する。受講者には可視化による確認をしてもらいたい。
+研究者がこれらA、B、Cをどのようにクラスリングしたいかは目的による。転写の活性化・抑制を、ある転写制御メカニズムによって同時に制御される（まとめる）仮定で解析したい場合、分けて解析したい場合などがそれにあたる。ここでは、それぞれを想定してコサイン係数の扱いを例示する。受講者には可視化による確認をしてもらいたい。
 
 ```R
 # 活性化・抑制を同じクラスターにまとめたい場合
@@ -194,38 +195,27 @@ plot.PCA(test_PCA,"scores") #主成分得点
 主成分分析はこのようにデータの分散を説明する軸を見つけて回転させるアルゴリズムである。
 
 #### 3. 主成分分析を実行する。
+まずは簡単にPCAを行う。ここで`PCA`関数は[佐藤が作成したカスタム関数](https://github.com/satoxlab/NIBB-GITC-introductory-statistics/blob/main/multivariate_analysis_source.R)であることを留意する。カスタム関数の内部ではRのbaseに含まれている`prcomp`を使用している。
 
 ``` R
 PCAresults <- PCA(small_data)
 ```
+サリチル酸シグナル伝達経路の変異体（npr1-1, sid2-2)を手がかりに、結果を因子負荷量（サンプル）で可視化してみる。ここではデータの大きな特徴を可視化するために、寄与率が高い第１主成分、第２主成分を用いる。
 
-#### 4. サリチル酸シグナル伝達経路のマーカー遺伝子(PR-1: At2g14610), 変異体（npr1-1, sid2-2)を手がかりに。結果を主成分得点、因子負荷量を用いて評価しなさい。
+```R
+kPC1 <- 1
+kPC2 <- 2
+plot.PCA(PCAresults, which="loadings", pc.no=c(kPC1, kPC2), cex=0.5, markers=c("npr1.1", "sid2.2"))
+text(x=PCAresults$factor.loadings[,kPC1], y=PCAresults$factor.loadings[,kPC2]+0.05, labels=rownames(PCAresults$factor.loadings))
+```
 
-``` R
-# 因子負荷量（loadings）と主成分得点(scores)から評価
-for (kPC1 in 1:(ncol(small_data)-1)){
-  for (kPC2 in (kPC1+1):ncol(small_data)){
-      png(paste0("ex601-2_PCA_loadings_PC", kPC1, "-", kPC2, ".png"), 
-          width=210/2, height=210/2, unit="mm", res=200 # 適宜、図の大きさ・解像度はこれら３つの引数で調節する
-      )
-      plot.PCA(PCAresults, which="loadings", pc.no=c(kPC1, kPC2), cex=0.5, markers=c("npr1.1", "sid2.2"))
-      dev.off()
+次に第１主成分、第２主成分に関して主成分得点（遺伝子）の情報を可視化してみる。サリチル酸シグナル伝達経路のマーカー遺伝子(PR-1: At2g14610)を手掛かりにするためにハイライトする。
+```R
+plot.PCA(PCAresults, which="scores", pc.no=c(kPC1, kPC2), cex=0.5, markers=c("At2g14610"))
+```
 
-      png(paste0("ex601-2_PCA_scores_PC", kPC1, "-", kPC2, ".png"), 
-          width=210/2, height=210/2, unit="mm", res=200 # 適宜、図の大きさ・解像度はこれら３つの引数で調節する
-      )
-      plot.PCA(PCAresults, which="scores", pc.no=c(kPC1, kPC2), cex=0.5, markers=c("At2g14610"))
-      dev.off()
-    }
-}
-
-
-#### 到達目標
-- シミュレーションを通して帰無仮説の概念と第一種過誤率を理解し、帰無仮説下でのp値の分布を学ぶ
-- 自身が着目する統計量についての帰無仮説の設定と得られた統計量の評価を、遺伝子発現データ・並べ替え検定を通じて実践する
-
-
-#### 2. t検定における帰無仮説とp値をRを使って確認してみよう。
+## 検定、p値
+#### 1. t検定における帰無仮説とp値をRを使って確認してみよう。
 以下の実験を考えてみる。
 > キイロショウジョウバエのある系統を200匹準備し、その中から３匹を使って測定を行う。同一系統からランダムに選ばれた３匹を２セット準備し、平均値を比較した場合には有意な差は観察されないはずである。しかし、p値とは「帰無仮説（この場合は２セットのキイロショウジョウバエ個体からの測定値の平均に差がない）のもと、得られた統計量が観察される確率」であり、慣例的にp値<0.05の場合に２群が同じと判定しにくい（違いがある）と扱われている。同じ集団を比較することによって帰無仮説となるp値を生成し、p値の分布を観察する。
 
@@ -245,18 +235,13 @@ generate.null.t.test <- function(N, n){
 nullPvalues <- sapply(1:1000, function(x) generate.null.t.test(200,3))
 ```
 
-* 問2-1. `nullPvalues`のヒストグラムを描き、この帰無仮説のもとのp値の分布を求めなさい。
-* 問2-2. `nullPvalues`のうち、0.05以下の検定はいくつあったか？　`length`, `which`関数等を使って確認しなさい。
-* 問2-3. このシミュレーションを再度行った際には同様な結果が得られるか？確認しなさい。
+* 問1-1. `nullPvalues`のヒストグラムを描き、この帰無仮説のもとのp値の分布を求めなさい。
+* 問1-2. `nullPvalues`のうち、0.05以下の検定はいくつあったか？　`length`, `which`関数等を使って確認しなさい。
+* 問1-3. このシミュレーションを再度行った際には同様な結果が得られるか？確認しなさい。
 
-#### 3. 以下は[シロイヌナズナのトランスクリプトームデータ](https://www.dropbox.com/scl/fi/ohfixakeptjrr8m12gu3p/Sato_A_thaliana-P_syringae_arvRpt2_6h_expRatio_full.txt?rlkey=ehkh6qjhp4ajbh2t4ass9nuwv&st=ton92m2m&dl=1)からコサイン係数（類似度）を求め、あるコサイン係数が統計的にも有意かを調べる例です。
-(コサイン係数については[実践編の「多変量解析」の資料](https://github.com/nibb-gitc/gitc2025sep-rnaseq/wiki/多変量解析-%28Multivariate-analysis%29)を参照）
-相関係数が0ではないことを検定する方法は別にありますが、この例では「このデータが取りうるランダムな相関係数とは有意に異なるか」の２つの帰無仮説について調べます。
-##### 3-1: データ中のある遺伝子の発現プロファイルと他のある遺伝子の発現プロファイルのコサイン係数が、データ内の数値から偶然得られる値とは有意に異なるかを_p=0.05_を基準に評価する。
-
-
-[シロイヌナズナのトランスクリプトームデータ](https://www.dropbox.com/scl/fi/ohfixakeptjrr8m12gu3p/Sato_A_thaliana-P_syringae_arvRpt2_6h_expRatio_full.txt?rlkey=ehkh6qjhp4ajbh2t4ass9nuwv&st=ton92m2m&dl=1)をダウンロードし、受講生はデスクトップ上の`gitc`フォルダ内の`3_statistics`内にファイルを置いてください。
-
+#### 2. 上記多変量解析用データセット`sato_et_al_2010_plos_pathog_exp-ratio_full.tsv`でのからコサイン係数（類似度）を求め、あるコサイン係数が統計的にも有意かを調べる。
+ここでの検定は、相関係数が0かの検定ではなく、「このデータが取りうるランダムな相関係数とは有意に異なるか」の２つの帰無仮説について調べます。
+##### 2-1: データ中のある遺伝子の発現プロファイルと他のある遺伝子の発現プロファイルのコサイン係数が、データ内の数値から偶然得られる値とは有意に異なるかを_p=0.05_を基準に評価する。
 
 ```R
 library(coop)
@@ -264,8 +249,8 @@ library(coop)
 ## function
 
 # random sampling of values across samples:
-# check whether or not observed correlation value can be observed in a random data
-compute.null.cosine.gene <- function(row){
+# check whether or not the observed correlation value can be observed in random data
+compute.null.cosine.gene <- function(dat, row){
   x <- dat
   #rownames(x) <- colnames(x) <- NULL
  
@@ -278,24 +263,14 @@ compute.null.cosine.gene <- function(row){
   tcosine(permutated)[row,-row]
 }
 
-# random sampling of correlations to collect correlation of random gene pairs:
-# get distribution of correlation for random gene pairs to check a correlation 
-# of interest is particularly high or low in the data
-compute.null.cosine.genes <- function(alpha){
-  rhoMatrix <- tcosine(dat)
-  rhoDist   <- as.dist(rhoMatrix)
-
-  nullCosines <- sample(rhoDist, nrow(dat), replace=TRUE)
-  quantile(nullCosines, c(alpha/2, 1-alpha/2))
-}
-
-
 ## main
-dat <- read.delim("~/gitc/data/3_statistics/Sato_A_thaliana-P_syringae_arvRpt2_6h_expRatio_full.txt", header=TRUE, row.names=1)
+dat <- read.delim(
+  file.path(ex3_dir, "sato_et_al_2010_plos_pathog_exp-ratio_full.tsv"), 
+  header=TRUE, row.names=1
+)
 
 nullCosineMatrixForGene  <- sapply(1:1000, function(x) compute.null.cosine.gene(1))
-
-obs <- tcosine(dat)[1,-1]
+obs                      <- tcosine(dat)[1,-1]
 
 RhoThreshold  <- round(quantile(nullCosineMatrixForGene, 0.975), 3)
 
@@ -323,7 +298,7 @@ abline(v=RhoThreshold, col="magenta")
 
 ```
 
-#### 3-2.データ中のある遺伝子の発現プロファイルと他のある遺伝子の発現プロファイルのコサイン係数が、データ内の全ての遺伝子ペアから偶然得られる値とは有意に異なるかを p=0.05 を基準に評価するための閾値となるコサイン係数を求める。
+#### 2-2.データ中のある遺伝子の発現プロファイルと他のある遺伝子の発現プロファイルのコサイン係数が、データ内の全ての遺伝子ペアから偶然得られる値とは有意に異なるかを p=0.05 を基準に評価するための閾値となるコサイン係数を求める。
 
 ```R
 ## function
