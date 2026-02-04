@@ -17,14 +17,14 @@
 
 ## 演習問題
 * 準備: コース講義中に受講生が取り組む際には時間の都合上、以下のコードをRコンソールにペーストして実行して下さい。
-```
+```R
 setwd("~/Desktop/gitc/data/3-statistics")
 norm_data <- read.delim(
   "./sato_et_al_2010_plos_pathog_SBQed.tsv", 
   header=TRUE, row.names=1
 )
 exp_data <- dat[, grep("_exp_val$", colnames(norm_dat))]
-g1_data <- exp_data[,grep("^g01_", colnames(exp_data))]
+g1_data  <- exp_data[,grep("^g01_", colnames(exp_data))]
 colnames(g1_data) <- gsub(
   "(g\\d{2}_|_Pst.aR2_6h_exp_val)",
   '', 
