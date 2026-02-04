@@ -3,7 +3,7 @@
 - 多数の行、列から構成される数値データを可視化する。
 - 多数の行、列から構成される数値データの特徴・低次元表現を計算し、可視化する。
 - シミュレーションを通して帰無仮説の概念と第一種過誤率を理解し、帰無仮説下でのp値の分布を学ぶ
-- 自身が着目する統計量についての帰無仮説の設定と得られた統計量の評価を、遺伝子発現データ・並べ替え検定を通じて実践する
+- 自身が着目する統計量について帰無仮説の設定を設定し、評価する過程を学ぶ
 
 ## 使用データセットの説明
 シロイヌナズナの自然免疫応答に関わる遺伝子の変異体にバクテリアを接種して６時間後のトランスクリプトームデータ([Sato et al. (2010)](https://journals.plos.org/plospathogens/article?id=10.1371/journal.ppat.1001011))。
@@ -169,15 +169,15 @@ heatmap.2(
   RowSideColors=ifelse(rownames(small_data)=="At2g14610", "magenta", "grey")
 )
 ```
-
+---
 
 ### 主成分分析
 
 同じデータセットを主成分分析を用いて解析しなさい。この演習ではPR-1(At2g14610)の主成分得点、npr1-1, sid2-2の負荷量などサリチル酸シグナル伝達経路に注目して主成分分析の結果を評価しなさい。
 
-#### 1. 主成分分析を行うPCA関数を定義する。
-(PCA関数はmultivariate_analysis_source.R の中で定義している。
- ここまでの作業をしていれば、source()コマンドで読み込み済み。)
+#### 1. 主成分分析を行うPCA関数を定義する。`PCA`関数は[佐藤が作成したカスタム関数](https://github.com/satoxlab/NIBB-GITC-introductory-statistics/blob/main/multivariate_analysis_source.R)であることを留意する。カスタム関数の内部ではRのbaseに含まれている`prcomp`を使用している。
+カスタム関数を使っているのは、`prcomp`が因子負荷量（loadings）を計算しないため。
+
 ```R
 source("https://raw.githubusercontent.com/satoxlab/NIBB-GITC-introductory-statistics/main/multivariate_analysis_source.R")
 
@@ -194,8 +194,7 @@ plot.PCA(test_PCA,"scores") #主成分得点
 主成分得点が元データ（npr1-1, sid2-2の遺伝子発現データ）を、主成分分析で回転させた座標に投射したデータになったことがわかる。
 主成分分析はこのようにデータの分散を説明する軸を見つけて回転させるアルゴリズムである。
 
-#### 3. 主成分分析を実行する。
-まずは簡単にPCAを行う。ここで`PCA`関数は[佐藤が作成したカスタム関数](https://github.com/satoxlab/NIBB-GITC-introductory-statistics/blob/main/multivariate_analysis_source.R)であることを留意する。カスタム関数の内部ではRのbaseに含まれている`prcomp`を使用している。
+#### 3. `small_data`全データ主成分分析を実行する。
 
 ``` R
 PCAresults <- PCA(small_data)
@@ -213,6 +212,7 @@ text(x=PCAresults$factor.loadings[,kPC1], y=PCAresults$factor.loadings[,kPC2]+0.
 ```R
 plot.PCA(PCAresults, which="scores", pc.no=c(kPC1, kPC2), cex=0.5, markers=c("At2g14610"))
 ```
+---
 
 ## 検定、p値
 #### 1. t検定における帰無仮説とp値をRを使って確認してみよう。
@@ -243,26 +243,30 @@ nullPvalues <- sapply(1:1000, function(x) generate.null.t.test(200,3))
 ここでの検定は、相関係数が0かの検定ではなく、「このデータが取りうるランダムな相関係数とは有意に異なるか」の２つの帰無仮説について調べます。
 ##### 2-1: データ中のある遺伝子の発現プロファイルと他のある遺伝子の発現プロファイルのコサイン係数が、データ内の数値から偶然得られる値とは有意に異なるかを_p=0.05_を基準に評価する。
 
+準備
 ```R
 library(coop)
 
 ## function
 
-# random sampling of values across samples:
-# check whether or not the observed correlation value can be observed in random data
+# コサイン係数を検定したい遺伝子を行番号で指定し、それ以外の遺伝子の発現データについてサンプル（列）順番を無作為化（ランダム化）し
+# 指定遺伝子との係数を計算する。無作為化により、得られたコサイン係数は生物学的な関係が崩れた発現データからのコサイン係数となる。
+
 compute.null.cosine.gene <- function(dat, row){
   x <- dat
-  #rownames(x) <- colnames(x) <- NULL
  
   permutated <- x
-  colnames(x) <- sample(colnames(x))
+  permutated <- x[-row,sample(1:ncol(x))]
 
   permutated <- rbind(
     x[row,], permutated
   )
   tcosine(permutated)[row,-row]
 }
+```
 
+
+```R
 ## main
 dat <- read.delim(
   file.path(ex3_dir, "sato_et_al_2010_plos_pathog_exp-ratio_full.tsv"), 
@@ -297,29 +301,3 @@ hist(nullCosineMatrixForGene,
 abline(v=RhoThreshold, col="magenta")
 
 ```
-
-#### 2-2.データ中のある遺伝子の発現プロファイルと他のある遺伝子の発現プロファイルのコサイン係数が、データ内の全ての遺伝子ペアから偶然得られる値とは有意に異なるかを p=0.05 を基準に評価するための閾値となるコサイン係数を求める。
-
-```R
-## function
-# random sampling of correlations to collect correlation of random gene pairs:
-# get distribution of correlation for random gene pairs to check a correlation 
-# of interest is particularly high or low in the data
-compute.null.cosine.genes <- function(alpha){
-  rhoMatrix <- tcosine(dat)
-  rhoDist   <- as.dist(rhoMatrix)
-
-  nullCosines <- sample(rhoDist, nrow(dat), replace=TRUE)
-  quantile(nullCosines, c(alpha/2, 1-alpha/2))
-}
-
-### main
-### 上記3-1から継続
-nullCosineMatrixForGenes <- sapply(1:1000, function(x) compute.null.cosine.genes(0.05))
-RhoThresholdAllGenes     <- rowMeans(nullCosineMatrixForGenes)
-
-cat("Null correlation values at p-value in two-sided:", 
-    RhoThresholdAllGenes, sep="\n")
-```
-
-ここで得られる両側検定の値は毎回異なるが目安として-0.8587046, 0.8947758程度の値が得られる。
