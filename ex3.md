@@ -5,7 +5,15 @@
 - 多数の行、列から構成される数値データの低次元表現を計算し、可視化する。
 
 ## 使用データセットの説明
-- 
+
+- `sato_et_al_2010_plos_pathog_SBQed.tsv`: ノーマライゼーション済みのトランスクリプトームデータ（数値は二進対数）
+- `sato_et_al_2010_plos_pathog_exp-ratio_full.tsv`: `sato_et_al_2010_plos_pathog_SBQed.tsv`を線型モデルで解析し、野生型-変異体間で遺伝子発現量に差があったと判定した遺伝子セットのデータ。数値は二進対数の発現量比（log2(変異体）-log2(野生型))
+- `sato_et_al_2010_plos_pathog_exp-ratio_small.tsv`: 練習用に`sato_et_al_2010_plos_pathog_exp-ratio_small.tsv`の一部を抽出したデータ(61遺伝子x8遺伝子型）
+
+
+
+
+
 データセット`Sato_A_thaliana-P_syringae_arvRpt2_6h_expRatio_small.txt`(61遺伝子x8遺伝子型）をRで読み込んで、`image`関数、`heatmap`関数で可視化し、`image`関数と`heatmap`関数の違いを確認する。
 
 ```R
