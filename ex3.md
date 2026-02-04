@@ -5,12 +5,18 @@
 - 多数の行、列から構成される数値データの低次元表現を計算し、可視化する。
 
 ## 使用データセットの説明
+シロイヌナズナの自然免疫応答に関わる遺伝子の変異体にバクテリアを接種して６時間後のトランスクリプトームデータ([Sato et al. (2010)](https://journals.plos.org/plospathogens/article?id=10.1371/journal.ppat.1001011))。
+[9種のホルモンシグナル伝達や機能に関する22種の変異体](https://journals.plos.org/plospathogens/article/figure?id=10.1371/journal.ppat.1001011.t001)のデータがあるため、クラスタリング（グループ分け）の練習データとして選定している。
+- `sato_et_al_2010_plos_pathog_SBQed.tsv`:
+  - ノーマライゼーション済みのトランスクリプトームデータ（数値は二進対数）
+- `sato_et_al_2010_plos_pathog_exp-ratio_full.tsv`:
+  - 'sato_et_al_2010_plos_pathog_SBQed.tsv'を線型モデルで解析し、野生型-変異体間で遺伝子発現量に差があったと判定した遺伝子セットのデータ。数値は二進対数の発現量比（log2(変異体）-log2(野生型))
+- `sato_et_al_2010_plos_pathog_exp-ratio_small.tsv`: 
+  - 練習用に'sato_et_al_2010_plos_pathog_exp-ratio_small.tsv'の一部を抽出したデータ(61遺伝子x8遺伝子型）
 
-- `sato_et_al_2010_plos_pathog_SBQed.tsv`: ノーマライゼーション済みのトランスクリプトームデータ（数値は二進対数）
-- `sato_et_al_2010_plos_pathog_exp-ratio_full.tsv`: `sato_et_al_2010_plos_pathog_SBQed.tsv`を線型モデルで解析し、野生型-変異体間で遺伝子発現量に差があったと判定した遺伝子セットのデータ。数値は二進対数の発現量比（log2(変異体）-log2(野生型))
-- `sato_et_al_2010_plos_pathog_exp-ratio_small.tsv`: 練習用に`sato_et_al_2010_plos_pathog_exp-ratio_small.tsv`の一部を抽出したデータ(61遺伝子x8遺伝子型）
 
-
+## 演習問題
+1. 
 
 
 
@@ -19,7 +25,7 @@
 ```R
 # getwd() で現在のディレクトリを確認すること。
 
-dataset_dir     <- "~/Desktop/gitc/data/MS/dataset"
+ex3_dir     <- "~/Desktop/gitc/data/3-statistics/"
 data_small_path <- file.path(dataset_dir, "Sato_A_thaliana-P_syringae_arvRpt2_6h_expRatio_small.txt")
 
 inputMatrix <- read.delim(
