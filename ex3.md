@@ -78,11 +78,11 @@ plot(hclust(dis_table))
 ```
 
 ## 多変量解析
-データセット`Sato_A_thaliana-P_syringae_arvRpt2_6h_expRatio_small.tsv`(61遺伝子x8遺伝子型）をRで読み込んで、`image`関数、`heatmap`関数で可視化し、`image`関数と`heatmap`関数の違いを確認する。
+データセット`sato_et_al_2010_plos_pathog_exp-ratio_small.tsv`(61遺伝子x8遺伝子型）をRで読み込んで、`image`関数、`heatmap`関数で可視化し、`image`関数と`heatmap`関数の違いを確認する。
 
 ```R
 ex3_dir     <- "~/Desktop/gitc/data/3-statistics/"
-data_small_path <- file.path(ex3_dir, "Sato_A_thaliana-P_syringae_arvRpt2_6h_expRatio_small.txt")
+data_small_path <- file.path(ex3_dir, "sato_et_al_2010_plos_pathog_exp-ratio_small.tsv")
 
 small_data <- read.delim(
   data_small_path,
