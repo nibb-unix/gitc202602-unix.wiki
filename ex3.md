@@ -18,7 +18,8 @@
 ## 演習問題
 * 準備: コース講義中に受講生が取り組む際には時間の都合上、以下のコードをRコンソールにペーストして実行して下さい。
 ```R
-setwd("~/Desktop/gitc/data/3-statistics")
+ex3_dir <- "~/Desktop/gitc/data/3-statistics/"
+setwd(ex3_dir)
 norm_data <- read.delim(
   "./sato_et_al_2010_plos_pathog_SBQed.tsv", 
   header=TRUE, row.names=1
@@ -69,45 +70,37 @@ cor(col0_1, col0_2, method="spearman")
 
 
 ## スライド 25-29の内容
+```R
 col0_rps2_data <- g1_data[,c(1,7,9,15,17,23)]
 cor_table <- cor(col0_rps2_data)
 dis_table <- as.dist(1-cor_table)
 plot(hclust(dis_table))
+```
 
-
-
-
-
-
-
-
-
-
-データセット`Sato_A_thaliana-P_syringae_arvRpt2_6h_expRatio_small.txt`(61遺伝子x8遺伝子型）をRで読み込んで、`image`関数、`heatmap`関数で可視化し、`image`関数と`heatmap`関数の違いを確認する。
+## 多変量解析
+データセット`Sato_A_thaliana-P_syringae_arvRpt2_6h_expRatio_small.tsv`(61遺伝子x8遺伝子型）をRで読み込んで、`image`関数、`heatmap`関数で可視化し、`image`関数と`heatmap`関数の違いを確認する。
 
 ```R
-# getwd() で現在のディレクトリを確認すること。
-
 ex3_dir     <- "~/Desktop/gitc/data/3-statistics/"
-data_small_path <- file.path(dataset_dir, "Sato_A_thaliana-P_syringae_arvRpt2_6h_expRatio_small.txt")
+data_small_path <- file.path(ex3_dir, "Sato_A_thaliana-P_syringae_arvRpt2_6h_expRatio_small.txt")
 
-inputMatrix <- read.delim(
+small_data <- read.delim(
   data_small_path,
   header=TRUE, row.name=1
 )
 
-str(inputMatrix)       # 読み込んだデータの構造を確認する
+str(small_data)       # 読み込んだデータの構造を確認する
 ```
 `image` 関数で読み込んだ数値行列をカラーコードとして可視化する。
 ```R
-image(t(inputMatrix))  
+image(t(small_data))  
 ```
 `heatmap` 関数で階層クラスタリングしてデータを並び替えて可視化する。
 ```R
-heatmap(as.matrix(inputMatrix)) 
+heatmap(as.matrix(small_data)) 
 ```
 
-## ex601-1: 階層クラスタリング
+### 階層クラスタリング
 
 データセット`Sato_A_thaliana-P_syringae_arvRpt2_6h_expRatio_small.txt`(61遺伝子x8遺伝子型）を使って、ユークリッド距離、コサイン係数でクラスタリングした時の違いを調べなさい。なお、クラスタリング結果の違いの可視化はdendextendライブラリーを使うのが便利である。このデータはシロイヌナズナ変異体に_P.syringae_を感染させた際の発現プロファイルを取り、野生型との対数比（底：2)である。PR-1(At2g14610)は_P.syringae_に対する防御応答の主要なホルモンであるサリチル酸を介したシグナル伝達経路のマーカー遺伝子である。
 
