@@ -44,7 +44,7 @@
     * **必ず [[Errata|errata]] をご確認ください。 2/2(月)14:40更新**
 * [エディタとスクリプト](https://github.com/nibb-unix/gitc202602-unix/blob/main/textbook/6_editor.pdf)
 * [UNIXによるテキストファイル処理](https://github.com/nibb-unix/gitc202602-unix/blob/main/textbook/7_text.pdf)
-* [おわりに] 講義当日にアップロードいたします。
+
 
 ### 講義資料補足
 * [macOSにおけるhomebrewの使い方](https://github.com/nibb-unix/gitc202602-unix/blob/main/documents/brew.pdf)
@@ -109,3 +109,4 @@
     * 発行年月は古いですが、統計の基礎や検定の選び方について充実した教科書。分散を計算する際にn-1を使う証明も丁寧に記載されています。
 * **[実験計画と分散分析のはなし【第3版】](https://www.juse-p.co.jp/products/view/995)**
     * こちらも発行年月は古いですが、実験計画法の入門書として簡単に概念を掴める良書。この本から次に本格的な実験計画法の教科書にステップアップしてください。
+***
